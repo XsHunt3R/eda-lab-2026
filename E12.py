@@ -8,7 +8,7 @@ Cox = 1e-12 / (3*1e-9)
 W = 4e-6           
 L = 0.18e-6  
 g = math.sqrt(2*1.6*1e-19*1e-12*1e16)/Cox
-a = 1 + g/math.sqrt(2*(0.026 * 13.41))
+a = 1 + g/2*math.sqrt((0.026 * 13.41))
 
 k = mu * Cox * (W / L)
 
