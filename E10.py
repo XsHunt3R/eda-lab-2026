@@ -2,31 +2,24 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 
-# Read CSV file
 df = pd.read_csv("/home/hunter/Downloads/Electrical Data/MOSFET_ID_VGS.csv")
 
-# Use the highest VDS
 max_vds = df["V_DS (V)"].max()
 data = df[df["V_DS (V)"] == max_vds]
 
-# Sort data
 data = data.sort_values("V_GS (V)")
 
 vgs = data["V_GS (V)"].values
 id_ = data["I_D (mA)"].values
 
-# Square root method
 sqrt_id = np.sqrt(id_)
 
-# Linear fit
 m, c = np.polyfit(vgs, sqrt_id, 1)
 
-# Threshold voltage
 vth = -c / m
 
 print(f"Estimated Threshold Voltage (Vth) = {vth:.3f} V")
 
-# Plot
 plt.figure(figsize=(8,6))
 
 plt.plot(vgs, sqrt_id, 'o-', label='√ID')
