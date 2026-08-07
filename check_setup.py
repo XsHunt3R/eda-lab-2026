@@ -9,6 +9,9 @@ print("numpy :", np.__version__ )
 print("pandas :", pd.__version__ )
 print("matplotlib:", matplotlib.__version__ )
 
+
+print("14-07-2007")
+
 # a one-line smoke test of the plotting back-end
 plt.plot([0, 1, 2, 3, 4, 5, 6], [0, 1, 4, 9, 16, 25, 36], marker="o")
 plt.title("If you can see this window, the setup works")
