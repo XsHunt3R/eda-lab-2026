@@ -1,11 +1,11 @@
 import pandas as pd, numpy as np, matplotlib.pyplot as plt
 
-dft = df = pd.read_csv("/home/hunter/Downloads/Electrical Data/MOSFET_ID_VDS.csv") # columns: V_DS (V), V_GS (V), I_D (mA)
+dft = df = pd.read_csv("/home/hunter/Downloads/Electrical Data/MOSFET_ID_VDS.csv") 
 
-fig, ax = plt.subplots(1, 2, figsize=(11, 4.2)) # two panels side by side
+fig, ax = plt.subplots(1, 2, figsize=(11, 4.2)) 
 
 for v_ds, g in dft.groupby('V_DS (V)'):
-    g = g.sort_values('V_GS (V)') # ALWAYS sort the sweep axis
+    g = g.sort_values('V_GS (V)') 
     gm = np.gradient(g['I_D (mA)'], g['V_GS (V)'])
 
 ax[0].plot(g['V_GS (V)'], g['I_D (mA)'], linewidth=2,
