@@ -1,0 +1,45 @@
+import pandas as pd
+import numpy as np
+import math
+import matplotlib.pyplot as plt
+
+Is = 1e-12
+Vt = 0.02585
+
+VD = np.arange(0,0.81,0.01).tolist()
+
+n_values=[1,1.5,2]
+
+Idn1={}
+for V in VD:
+    current = Is * ((math.exp(V/(Vt)))-1)
+    Idn1[V]=current
+print(Idn1)
+    
+Idn2={}
+for V in VD:
+    current = Is * ((math.exp(V/(1.5*Vt)))-1)
+    Idn2[V]=current
+print(Idn2)
+
+Idn3={}
+for V in VD:
+    current = Is * ((math.exp(V/(2*Vt)))-1)
+    Idn3[V]=current
+print(Idn3)
+
+for n in n_values:
+    Id=[]
+
+    for V in VD:
+        current = Is * ((math.exp(V/(n*Vt)))-1)
+        Id.append(current)
+
+    plt.plot(VD,Id, label=n)
+
+plt.title("Id-VD")
+plt.xlabel("VD (V)")
+plt.ylabel("ID (A)")
+plt.legend(title="Ideality factor")
+plt.tight_layout()
+plt.show()
