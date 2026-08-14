@@ -38,8 +38,8 @@ for n in n_values:
     plt.plot(VD,Id, label=n)
 
 plt.title("Id-VD")
-plt.xlabel("VD (V)")
-plt.ylabel("ID (A)")
+plt.xlabel(r"$Vd$ (V)")
+plt.ylabel("$Id$ (A)")
 plt.legend(title="Ideality factor")
 plt.tight_layout()
 plt.savefig("Id-Vd SD")
