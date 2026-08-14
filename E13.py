@@ -39,9 +39,30 @@ for n in n_values:
 
 plt.title("Id-VD")
 plt.xlabel(r"$Vd$ (V)")
-plt.ylabel("$Id$ (A)")
+plt.ylabel(r"$Id$ (A)")
 plt.yscale('log')
+plt.grid()
 plt.legend(title="Ideality factor")
 plt.tight_layout()
 plt.savefig("Id_Vd_SD_log")
+plt.show()
+
+for n in n_values:
+    Id=[]
+
+    for V in VD:
+        current = Is * ((math.exp(V/(n*Vt)))-1)
+        Id.append(current)
+
+    gd=np.gradient(Id,VD)
+    plt.plot(VD,gd, label=n)
+
+plt.title("gd-VD")
+plt.xlabel(r"$Vd$ (V)")
+plt.ylabel(r"$gd$")
+plt.yscale('log')
+plt.grid()
+plt.legend(title="Ideality factor")
+plt.tight_layout()
+plt.savefig("gd_Vd_SD_log")
 plt.show()
