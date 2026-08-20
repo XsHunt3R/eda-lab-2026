@@ -2,7 +2,7 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 
-df = pd.read_csv("/home/hunter/Downloads/Electrical Data/MOSFET_ID_VGS.csv")
+df = pd.read_csv(r"MOSFET_ID_VGS.csv")
 
 max_vds = df["V_DS (V)"].max()
 data = df[df["V_DS (V)"] == max_vds]
@@ -22,17 +22,17 @@ print(f"Estimated Threshold Voltage (Vth) = {vth:.3f} V")
 
 plt.figure(figsize=(8,6))
 
-plt.plot(vgs, sqrt_id, 'o-', label='√ID')
+plt.plot(vgs, id_, 'o-', label='ID')
 plt.plot(vgs, m*vgs + c, '--', label='Linear Fit')
 
 plt.axvline(vth, color='red', linestyle='--',
             label=f'Vth = {vth:.3f} V')
 
 plt.xlabel("VGS (V)")
-plt.ylabel("√ID")
+plt.ylabel("ID")
 plt.title("Threshold Voltage Extraction")
 plt.grid(True)
 plt.legend()
 
 plt.tight_layout()
-plt.savefig("Threshold_Voltage.png", dpi=300)
+plt.savefig("Threshold_Voltage2.png", dpi=300)
